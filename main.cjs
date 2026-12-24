@@ -51,6 +51,19 @@ ipcMain.handle("jarvis:open-app", async (_event, name) => {
   return { ok: false, message: "Sindinapeze " + name + " pa PC iyi." };
 });
 
+ipcMain.handle("jarvis:lock", async () => {
+  if (process.platform !== "win32") return { ok: false, message: "Lock imapezeka pa Windows." };
+  execFile("rundll32.exe", ["user32.dll,LockWorkStation"], () => {});
+  return { ok: true, message: "Ndikutseka laptop yanu." };
+});
+
+ipcMain.handle("jarvis:refresh", async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (!win) return { ok: false, message: "Window sinapezeke." };
+  win.webContents.reload();
+  return { ok: true, message: "Ndikutsitsimutsa Jarvis." };
+});
+
 ipcMain.handle("jarvis:open-url", async (_event, url) => {
   try {
     const parsed = new URL(url);
