@@ -17,7 +17,7 @@
     "productName": "Smart Buwaba Jarvis",
     "directories": { "output": "dist" },
     "files": ["index.html", "main.cjs", "preload.cjs", "package.json"],
-    "win": { "target": ["nsis"], "artifactName": "Smart-Buwaba-Jarvis-Setup-${version}.${ext}" },
+    "win": { "icon": "build/icon.ico", "target": ["nsis"], "artifactName": "Smart-Buwaba-Jarvis-Setup-${version}.${ext}" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
   }
 }
