@@ -9,7 +9,7 @@
 <body><main>
 <header class="top"><div class="logo"><span>♛</span>SB</div><div><h1>SMART BUWABA JARVIS</h1><div class="sub">Wothandizira mawu • Windows Desktop Edition</div></div></header>
 <section class="panel"><div class="orbwrap"><div class="orb" id="orb">♛<br>SB</div></div><div class="status" id="status">Jarvis yakonzeka. Yatsa kumvetsera kuti uyambe kulankhula.</div>
-<div class="controls"><button class="primary" id="listen">🎙️ Yatsa kumvetsera nthawi zonse</button><button id="stop">■ Imitsa</button></div>
+<div class="controls"><button class="primary" id="listen">🎙️ Yatsa kumvetsera nthawi zonse</button><button id="stop">■ Imitsa</button><button id="lock">🔒 Lock Laptop</button><button id="refresh">↻ Refresh</button></div>
 <div class="grid"><div><label class="sub" for="lang">Chilankhulo chomvera</label><select id="lang"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="ny-MW">Chichewa (ngati browser ikuthandiza)</option><option value="fr-FR">Français</option></select></div><div><label class="sub" for="voice">Yankho la mawu</label><select id="voice"><option value="auto">Voice yokha</option></select></div></div>
 <div class="quick"><button data-cmd="tsegula WhatsApp">WhatsApp</button><button data-cmd="tsegula Facebook">Facebook</button><button data-cmd="tsegula YouTube">YouTube</button><button data-cmd="tsegula Google Maps">Maps</button><button data-cmd="tsegula Gmail">Gmail</button><button data-cmd="tsegula TikTok">TikTok</button></div></section>
 <section class="panel"><b>Chezani ndi Jarvis</b><div class="chat" id="chat"><div class="msg bot">Moni! Ndine Smart Buwaba Jarvis. Yesani kunena “Tsegula WhatsApp”, “Fufuzani za Malawi”, kapena “Sakani nyimbo pa YouTube”.</div></div>
@@ -18,10 +18,15 @@
 <script>
 const $=id=>document.getElementById(id);const chat=$('chat');let recognition=null;
 function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function say(text){$('status').textContent=text;if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;const voices=speechSynthesis.getVoices();const chosen=$('voice').value;if(chosen!=='auto'){const v=voices.find(x=>x.name===chosen);if(v)u.voice=v;}u.rate=.94;u.pitch=1;speechSynthesis.speak(u);}
+function say(text){$('status').textContent=text;if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=$('lang').value;u.lang=lang;const voices=speechSynthesis.getVoices();const chosen=$('voice').value;let v=chosen!=='auto'?voices.find(x=>x.name===chosen):null;if(!v){const prefix=lang.split('-')[0].toLowerCase();v=voices.find(x=>x.lang.toLowerCase().startsWith(prefix));}if(v){u.voice=v;u.lang=v.lang;}u.rate=.88;u.pitch=1;speechSynthesis.speak(u);}
 function openSite(name,url){if(window.jarvisDesktop){window.jarvisDesktop.openUrl(url);return 'Chabwino, ndikutsegulira '+name+'.';}window.open(url,'_blank','noopener,noreferrer');return 'Chabwino, ndikutsegulira '+name+'.';}
 async function openDesktopApp(name){if(!window.jarvisDesktop)return null;const r=await window.jarvisDesktop.openApp(name);return r.message||'Ndachita.';}
 async function respond(raw){const m=raw.toLowerCase().trim();add(raw,'user');let reply='';
+if(/lock laptop|lock computer|lock screen|tsekani laptop|tseka laptop|ikani pa lock|lock/.test(m)){
+ if(window.jarvisDesktop){const r=await window.jarvisDesktop.lock();reply=r.message||'Ndikutseka laptop.';}else reply='Lock Laptop imagwira ntchito mu Windows Desktop App yokha.';
+}else if(/refresh|refresh laptop|refresh screen|tsitsimutsa|tsitsimutsani/.test(m)){
+ if(window.jarvisDesktop){const r=await window.jarvisDesktop.refresh();reply=r.message||'Ndikutsitsimutsa.';}else{location.reload();reply='Ndikutsitsimutsa tsambali.';}
+}
 const sites=[
 [['whatsapp','watsapp'],'WhatsApp','https://web.whatsapp.com/'],
 [['facebook','feisbuk'],'Facebook','https://www.facebook.com/'],
@@ -40,27 +45,27 @@ const site=sites.find(([words])=>words.some(w=>m.includes(w)));
 const desktopApps=[[["chrome","google chrome"],"chrome"],[["calculator","calc"],"calculator"],[["notepad","notepad"],"notepad"],[["paint","mspaint"],"paint"],[["explorer","file explorer","files"],"explorer"],[["whatsapp","watsapp"],"whatsapp"]];
 const desktopApp=desktopApps.find(([words])=>words.some(w=>m.includes(w)));
 if(wantsOpen&&desktopApp&&window.jarvisDesktop){const result=await openDesktopApp(desktopApp[1]);reply=result||'Ndikuyesera kutsegula '+desktopApp[1]+'.';}
-else if(wantsOpen&&site){reply=openSite(site[1],site[2]);}
-else if(/fufuz|sakani|search|pezani/.test(m)){
+else if(!reply&&wantsOpen&&site){reply=openSite(site[1],site[2]);}
+else if(!reply&&/fufuz|sakani|search|pezani/.test(m)){
  let q=m.replace(/^(chonde\s*)?(ndifuna\s*)?(fufuzani|fufuz|sakani|search for|search|pezani|find)\s*/,'').replace(/\s*(pa google|pa intaneti|pa internet)$/,'').trim();
  if(q){reply='Ndikutsegula zotsatira za '+q+' pa Google.';window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');}
  else reply='Ndiuze zimene mukufuna kuti ndifufuze.';
 }
-else if(/nyimbo|music|sewera|play/.test(m)&&/youtube|nyimbo|music/.test(m)){
+else if(!reply&&/nyimbo|music|sewera|play/.test(m)&&/youtube|nyimbo|music/.test(m)){
  let q=m.replace(/^(sewera|play|sakani|fufuzani)?\s*(nyimbo|music)?\s*(pa youtube)?\s*/,'').trim();
  reply='Ndikutsegula kufufuza nyimbo pa YouTube'+(q?' za '+q:'')+'.';
  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q||'popular music'),'_blank','noopener,noreferrer');
 }
-else if(/nyengo|weather|mvula|kutentha/.test(m)){reply='Ndikutsegula nyengo ya komwe muli kuti muione.';window.open('https://www.google.com/search?q='+encodeURIComponent('weather near me'),'_blank','noopener,noreferrer');}
-else if(/calculator|calculate|wereng|mawerengero/.test(m)){reply='Ndikutsegula calculator.';window.open('https://www.google.com/search?q=calculator','_blank','noopener,noreferrer');}
-else if(/moni|hello|\bhi\b/.test(m))reply='Moni! Ndili pano. Kodi ndikuthandizeni chiyani?';
-else if(/dzina lako|who are you/.test(m))reply='Ndine Smart Buwaba Jarvis, wothandizira wanu.';
-else if(/uli bwanji|how are you/.test(m))reply='Ndili bwino, zikomo! Nanga inu muli bwanji?';
-else if(/nthawi|time/.test(m))reply='Nthawi ya pa kompyuta yanu ndi '+new Date().toLocaleTimeString()+'.';
-else if(/tsiku|date|lero/.test(m))reply='Lero ndi '+new Date().toLocaleDateString()+'.';
-else if(/thandizo|help|commands|malamulo/.test(m))reply='Malamulo omwe ndikumva: Tsegula WhatsApp, Facebook, YouTube, Google Maps, Gmail, TikTok, Instagram, Drive kapena ChatGPT. Nenani “Fufuzani za Malawi”, “Sakani nyimbo pa YouTube”, “Onetsa nyengo”, “Tsegula calculator”, “Ndi nthawi yanji?” kapena “Lero ndi tsiku lanji?”.';
-else if(/lemb|message|uthenga/.test(m))reply='Ndingakuthandizeni kukonza mawu a uthenga, koma sinditumiza ndekha. Lembani zimene mukufuna kunena.';
-else reply='Pepani, sindinamvetse lamulolo. Nenani “Thandizo” kuti ndimve malamulo amene ndingachite.';
+else if(!reply&&/nyengo|weather|mvula|kutentha/.test(m)){reply='Ndikutsegula nyengo ya komwe muli kuti muione.';window.open('https://www.google.com/search?q='+encodeURIComponent('weather near me'),'_blank','noopener,noreferrer');}
+else if(!reply&&/calculator|calculate|wereng|mawerengero/.test(m)){reply='Ndikutsegula calculator.';window.open('https://www.google.com/search?q=calculator','_blank','noopener,noreferrer');}
+else if(!reply&&/moni|hello|\bhi\b/.test(m))reply='Moni! Ndili pano. Kodi ndikuthandizeni chiyani?';
+else if(!reply&&/dzina lako|who are you/.test(m))reply='Ndine Smart Buwaba Jarvis, wothandizira wanu.';
+else if(!reply&&/uli bwanji|how are you/.test(m))reply='Ndili bwino, zikomo! Nanga inu muli bwanji?';
+else if(!reply&&/nthawi|time/.test(m))reply='Nthawi ya pa kompyuta yanu ndi '+new Date().toLocaleTimeString()+'.';
+else if(!reply&&/tsiku|date|lero/.test(m))reply='Lero ndi '+new Date().toLocaleDateString()+'.';
+else if(!reply&&/thandizo|help|commands|malamulo/.test(m))reply='Malamulo omwe ndikumva: Tsegula WhatsApp, Facebook, YouTube, Google Maps, Gmail, TikTok, Instagram, Drive kapena ChatGPT. Nenani “Fufuzani za Malawi”, “Sakani nyimbo pa YouTube”, “Onetsa nyengo”, “Tsegula calculator”, “Ndi nthawi yanji?” kapena “Lero ndi tsiku lanji?”.';
+else if(!reply&&/lemb|message|uthenga/.test(m))reply='Ndingakuthandizeni kukonza mawu a uthenga, koma sinditumiza ndekha. Lembani zimene mukufuna kunena.';
+else if(!reply)reply='Pepani, sindinamvetse lamulolo. Nenani “Thandizo” kuti ndimve malamulo amene ndingachite.';
 add(reply);say(reply);}
 function send(){const v=$('message').value.trim();if(!v)return;$('message').value='';respond(v);}
 $('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send();});document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
@@ -69,5 +74,7 @@ if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=load
 let keepListening=false;let restarting=false;
 function startListening(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Pepani, kuzindikira mawu sikuthandizidwa pano. Gwiritsani ntchito Chrome kapena lembani uthenga.');return;}keepListening=true;restarting=false;$('listen').textContent='🎙️ Kumvetsera kwayatsidwa';recognition=new SR();recognition.lang=$('lang').value;recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{$('orb').classList.add('listening');$('status').textContent='Ndikumvetsera nthawi zonse. Nenani “Imitsa kumvetsera” kuti muyimitse.';};recognition.onresult=e=>{const last=e.results[e.results.length-1];if(last.isFinal){const phrase=last[0].transcript;if(/imitsa kumvetsera|stop listening|suspend listening/i.test(phrase)){stopListening();say('Ndayimitsa kumvetsera.');}else{respond(phrase);}}};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){keepListening=false;$('status').textContent='Microphone yaletsedwa. Lolani microphone mu Windows.';}else{$('status').textContent='Vuto la maikolofoni: '+e.error;}};recognition.onend=()=>{$('orb').classList.remove('listening');if(keepListening&&!restarting){restarting=true;setTimeout(()=>{if(keepListening){try{recognition.start();}catch(e){restarting=false;}}},700);}else{$('listen').textContent='🎙️ Yatsa kumvetsera nthawi zonse';}};try{recognition.start();}catch(e){keepListening=false;$('status').textContent='Sitingathe kuyatsa maikolofoni. Yesaninso.';}}
 function stopListening(){keepListening=false;restarting=false;if(recognition){try{recognition.stop();}catch(e){}}$('listen').textContent='🎙️ Yatsa kumvetsera nthawi zonse';$('orb').classList.remove('listening');}
+$('lock').onclick=async()=>{const r=window.jarvisDesktop?await window.jarvisDesktop.lock():{message:'Lock imagwira ntchito mu Windows Desktop App.'};add(r.message||'Lock.');say(r.message||'Lock.');};
+$('refresh').onclick=async()=>{if(window.jarvisDesktop){await window.jarvisDesktop.refresh();}else location.reload();};
 $('listen').onclick=startListening;$('stop').onclick=()=>{stopListening();if('speechSynthesis'in window)speechSynthesis.cancel();$('status').textContent='Ndayimitsa.';};
 </script></body></html>
