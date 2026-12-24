@@ -1,8 +1,23 @@
 {
-  "name": "smart-buwaba-jarvis-backend",
+  "name": "smart-buwaba-jarvis",
+  "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "dependencies": {
-    "openai": "latest"
+  "description": "Smart Buwaba Jarvis desktop assistant",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "art.smartbuwaba.jarvis",
+    "productName": "Smart Buwaba Jarvis",
+    "directories": { "output": "dist" },
+    "files": ["index.html", "main.cjs", "preload.cjs", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "Smart-Buwaba-Jarvis-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
   }
 }
