@@ -1,72 +1,67 @@
 <!doctype html>
 <html lang="ny">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
 <title>Smart Buwaba Jarvis</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--line:#233b55;--cyan:#43d9ff;--muted:#9bb0c5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#153957 0,#07111f 48%);font-family:Arial,sans-serif;color:#f4f8ff;min-height:100vh}
-main{max-width:850px;margin:auto;padding:24px 16px 40px}.top{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border:2px solid var(--cyan);border-radius:17px;display:grid;place-items:center;font-weight:900;color:var(--cyan);font-size:21px;box-shadow:0 0 22px #43d9ff44}
-h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-.panel{margin-top:22px;background:#101f32eF;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 15px 45px #0005}
-.orbwrap{display:grid;place-items:center;padding:16px}.orb{width:144px;height:144px;border-radius:50%;border:2px solid #43d9ff99;background:radial-gradient(circle at 35% 30%,#b8f5ff,#2585b8 30%,#102b50 70%);box-shadow:0 0 25px #43d9ff66, inset 0 0 24px #fff5;display:grid;place-items:center;font-size:40px}
-.orb.listening{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 55px #43d9ff;transform:scale(1.04)}}
-.status{text-align:center;color:var(--muted);font-size:14px;min-height:20px}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-button{border:1px solid var(--line);background:#172c43;color:white;padding:12px 17px;border-radius:13px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(120deg,#087ca7,#1555a5);border-color:#43d9ff}button:active{transform:scale(.98)}
-input,select{width:100%;background:#081727;color:white;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:15px}
-.sendrow{display:flex;gap:8px;margin-top:12px}.sendrow input{flex:1;min-width:0}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.quick button{font-size:13px;padding:10px 12px}
-.chat{min-height:115px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0}
-.msg{padding:12px 14px;border-radius:14px;max-width:88%;line-height:1.45;font-size:14px;white-space:pre-wrap}.bot{background:#172e46;align-self:flex-start}.user{background:#075b83;align-self:flex-end}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){main{padding:16px 12px}.panel{padding:15px}.grid{grid-template-columns:1fr}.orb{width:125px;height:125px}}
-</style>
-</head>
+:root{color-scheme:dark;--line:#233b55;--cyan:#43d9ff;--muted:#9bb0c5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#153957 0,#07111f 48%);font-family:Arial,sans-serif;color:#f4f8ff;min-height:100vh}main{max-width:850px;margin:auto;padding:24px 16px 40px}.top{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border:2px solid var(--cyan);border-radius:17px;display:grid;place-items:center;font-weight:900;color:var(--cyan);font-size:21px;box-shadow:0 0 22px #43d9ff44}h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.panel{margin-top:22px;background:#101f32ef;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 15px 45px #0005}.orbwrap{display:grid;place-items:center;padding:16px}.orb{width:144px;height:144px;border-radius:50%;border:2px solid #43d9ff99;background:radial-gradient(circle at 35% 30%,#b8f5ff,#2585b8 30%,#102b50 70%);box-shadow:0 0 25px #43d9ff66,inset 0 0 24px #fff5;display:grid;place-items:center;font-size:40px}.orb.listening{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 55px #43d9ff;transform:scale(1.04)}}.status{text-align:center;color:var(--muted);font-size:14px;min-height:20px}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}button{border:1px solid var(--line);background:#172c43;color:white;padding:12px 17px;border-radius:13px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(120deg,#087ca7,#1555a5);border-color:#43d9ff}button:active{transform:scale(.98)}input,select{width:100%;background:#081727;color:white;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:15px}.sendrow{display:flex;gap:8px;margin-top:12px}.sendrow input{flex:1;min-width:0}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.quick button{font-size:13px;padding:10px 12px}.chat{min-height:115px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0}.msg{padding:12px 14px;border-radius:14px;max-width:88%;line-height:1.45;font-size:14px;white-space:pre-wrap}.bot{background:#172e46;align-self:flex-start}.user{background:#075b83;align-self:flex-end}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){main{padding:16px 12px}.panel{padding:15px}.grid{grid-template-columns:1fr}.orb{width:125px;height:125px}}
+</style></head>
 <body><main>
 <header class="top"><div class="logo">SB</div><div><h1>SMART BUWABA JARVIS</h1><div class="sub">Wothandizira mawu • Free browser edition</div></div></header>
-<section class="panel">
- <div class="orbwrap"><div class="orb" id="orb">SB</div></div>
- <div class="status" id="status">Jarvis yakonzeka. Dinani batani la maikolofoni.</div>
- <div class="controls"><button class="primary" id="listen">🎙️ Lankhula ndi Jarvis</button><button id="stop">■ Imitsa</button></div>
- <div class="grid"><div><label class="sub" for="lang">Chilankhulo chomvera</label><select id="lang"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="ny-MW">Chichewa (ngati browser ikuthandiza)</option></select></div><div><label class="sub" for="voice">Yankho la mawu</label><select id="voice"><option value="auto">Voice yokha</option></select></div></div>
- <div class="quick"><button data-cmd="tsegula WhatsApp">WhatsApp</button><button data-cmd="tsegula Facebook">Facebook</button><button data-cmd="tsegula YouTube">YouTube</button><button data-cmd="tsegula Google">Google</button></div>
-</section>
-<section class="panel">
- <b>Chezani ndi Jarvis</b><div class="chat" id="chat"><div class="msg bot">Moni! Ndine Smart Buwaba Jarvis. Mungalembe kapena kulankhula. Yesani kunena “Tsegula WhatsApp”.</div></div>
- <div class="sendrow"><input id="message" placeholder="Lembani uthenga kapena lamulo..." autocomplete="off"><button class="primary" id="send">Tumiza</button></div>
- <div class="note">Mtundu uwu umagwiritsa ntchito zinthu zaulere za browser. Kutsegula mawebusayiti ndi kuyankha malamulo osavuta kumagwira ntchito popanda API key. Kuzindikira Chichewa ndi mawu a Chichewa zimadalira thandizo la browser/mawu omwe ali pa kompyuta.</div>
-</section>
-</main>
+<section class="panel"><div class="orbwrap"><div class="orb" id="orb">SB</div></div><div class="status" id="status">Jarvis yakonzeka. Dinani batani la maikolofoni.</div>
+<div class="controls"><button class="primary" id="listen">🎙️ Lankhula ndi Jarvis</button><button id="stop">■ Imitsa</button></div>
+<div class="grid"><div><label class="sub" for="lang">Chilankhulo chomvera</label><select id="lang"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="ny-MW">Chichewa (ngati browser ikuthandiza)</option></select></div><div><label class="sub" for="voice">Yankho la mawu</label><select id="voice"><option value="auto">Voice yokha</option></select></div></div>
+<div class="quick"><button data-cmd="tsegula WhatsApp">WhatsApp</button><button data-cmd="tsegula Facebook">Facebook</button><button data-cmd="tsegula YouTube">YouTube</button><button data-cmd="tsegula Google Maps">Maps</button><button data-cmd="tsegula Gmail">Gmail</button><button data-cmd="tsegula TikTok">TikTok</button></div></section>
+<section class="panel"><b>Chezani ndi Jarvis</b><div class="chat" id="chat"><div class="msg bot">Moni! Ndine Smart Buwaba Jarvis. Yesani kunena “Tsegula WhatsApp”, “Fufuzani za Malawi”, kapena “Sakani nyimbo pa YouTube”.</div></div>
+<div class="sendrow"><input id="message" placeholder="Lembani uthenga kapena lamulo..." autocomplete="off"><button class="primary" id="send">Tumiza</button></div>
+<div class="note">Zinthu zaulere za browser. Jarvis ingatsegule mawebusayiti ndi kufufuza. Kutumiza mauthenga, kuyimba kapena kulamulira mapulogalamu a Windows mwachindunji sikunakonzedwebe. Kuzindikira Chichewa ndi mawu ake zimadalira thandizo la browser ndi mawu omwe aikidwa pa PC.</div></section></main>
 <script>
-const $=id=>document.getElementById(id);
-const chat=$('chat'); let recognition=null;
+const $=id=>document.getElementById(id);const chat=$('chat');let recognition=null;
 function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function say(text){$('status').textContent=text; if(!('speechSynthesis' in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const voices=speechSynthesis.getVoices();const chosen=$('voice').value;if(chosen!=='auto'){const v=voices.find(x=>x.name===chosen);if(v)u.voice=v;}u.rate=.94;u.pitch=1;speechSynthesis.speak(u);}
+function say(text){$('status').textContent=text;if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const voices=speechSynthesis.getVoices();const chosen=$('voice').value;if(chosen!=='auto'){const v=voices.find(x=>x.name===chosen);if(v)u.voice=v;}u.rate=.94;u.pitch=1;speechSynthesis.speak(u);}
+function openSite(name,url){window.open(url,'_blank','noopener,noreferrer');return 'Chabwino, ndikutsegulira '+name+'.';}
 function respond(raw){const m=raw.toLowerCase().trim();add(raw,'user');let reply='';
-const sites=[['whatsapp','https://web.whatsapp.com/'],['facebook','https://www.facebook.com/'],['youtube','https://www.youtube.com/'],['google','https://www.google.com/'],['gmail','https://mail.google.com/'],['tiktok','https://www.tiktok.com/'],['instagram','https://www.instagram.com/']];
-const target=sites.find(([name])=>m.includes(name));
-if((m.includes('tsegula')||m.includes('open')||m.includes('launch')||m.includes('yamba'))&&target){reply='Chabwino, ndikutsegulira '+target[0]+'.';window.open(target[1],'_blank','noopener');}
-else if(m.includes('moni')||m.includes('hello')||m.includes('hi'))reply='Moni! Ndili pano. Kodi ndikuthandizeni chiyani?';
-else if(m.includes('dzina lako')||m.includes('who are you'))reply='Ndine Smart Buwaba Jarvis, wothandizira wanu.';
-else if(m.includes('nthawi')||m.includes('time'))reply='Nthawi ya pa kompyuta yanu ndi '+new Date().toLocaleTimeString()+'.';
-else if(m.includes('tsiku')||m.includes('date'))reply='Lero ndi '+new Date().toLocaleDateString()+'.';
-else if(m.includes('thandizo')||m.includes('help'))reply='Mungandiuze: Tsegula WhatsApp, Facebook, YouTube, Google, Gmail, TikTok kapena Instagram. Mukhozanso kufunsa nthawi kapena tsiku.';
-else if(m.includes('lemb')||m.includes('message'))reply='Ndingakuthandizeni kulemba uthenga. Lembani uthenga weniweni pano; sinditumiza ndekha popanda chilolezo chanu.';
-else reply='Pepani, lamulolo sindinalimvetse bwino. Yesani kunena “Tsegula WhatsApp” kapena “Thandizo”.';
+const sites=[
+[['whatsapp','watsapp'],'WhatsApp','https://web.whatsapp.com/'],
+[['facebook','feisbuk'],'Facebook','https://www.facebook.com/'],
+[['youtube','you tube'],'YouTube','https://www.youtube.com/'],
+[['google maps','maps','mapu','map'], 'Google Maps','https://maps.google.com/'],
+[['google drive','drive'], 'Google Drive','https://drive.google.com/'],
+[['gmail','email'], 'Gmail','https://mail.google.com/'],
+[['tiktok','tik tok'], 'TikTok','https://www.tiktok.com/'],
+[['instagram','insta'], 'Instagram','https://www.instagram.com/'],
+[['chatgpt','chat gpt'], 'ChatGPT','https://chatgpt.com/'],
+[['google translate','translate','omasulira'], 'Google Translate','https://translate.google.com/'],
+[['google','browser'], 'Google','https://www.google.com/']
+];
+const wantsOpen=/tsegula|tsegulani|open|launch|yamba|pitani ku|nditengere ku/.test(m);
+const site=sites.find(([words])=>words.some(w=>m.includes(w)));
+if(wantsOpen&&site){reply=openSite(site[1],site[2]);}
+else if(/fufuz|sakani|search|pezani/.test(m)){
+ let q=m.replace(/^(chonde\s*)?(ndifuna\s*)?(fufuzani|fufuz|sakani|search for|search|pezani|find)\s*/,'').replace(/\s*(pa google|pa intaneti|pa internet)$/,'').trim();
+ if(q){reply='Ndikutsegula zotsatira za '+q+' pa Google.';window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');}
+ else reply='Ndiuze zimene mukufuna kuti ndifufuze.';
+}
+else if(/nyimbo|music|sewera|play/.test(m)&&/youtube|nyimbo|music/.test(m)){
+ let q=m.replace(/^(sewera|play|sakani|fufuzani)?\s*(nyimbo|music)?\s*(pa youtube)?\s*/,'').trim();
+ reply='Ndikutsegula kufufuza nyimbo pa YouTube'+(q?' za '+q:'')+'.';
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q||'popular music'),'_blank','noopener,noreferrer');
+}
+else if(/nyengo|weather|mvula|kutentha/.test(m)){reply='Ndikutsegula nyengo ya komwe muli kuti muione.';window.open('https://www.google.com/search?q='+encodeURIComponent('weather near me'),'_blank','noopener,noreferrer');}
+else if(/calculator|calculate|wereng|mawerengero/.test(m)){reply='Ndikutsegula calculator.';window.open('https://www.google.com/search?q=calculator','_blank','noopener,noreferrer');}
+else if(/moni|hello|\bhi\b/.test(m))reply='Moni! Ndili pano. Kodi ndikuthandizeni chiyani?';
+else if(/dzina lako|who are you/.test(m))reply='Ndine Smart Buwaba Jarvis, wothandizira wanu.';
+else if(/uli bwanji|how are you/.test(m))reply='Ndili bwino, zikomo! Nanga inu muli bwanji?';
+else if(/nthawi|time/.test(m))reply='Nthawi ya pa kompyuta yanu ndi '+new Date().toLocaleTimeString()+'.';
+else if(/tsiku|date|lero/.test(m))reply='Lero ndi '+new Date().toLocaleDateString()+'.';
+else if(/thandizo|help|commands|malamulo/.test(m))reply='Malamulo omwe ndikumva: Tsegula WhatsApp, Facebook, YouTube, Google Maps, Gmail, TikTok, Instagram, Drive kapena ChatGPT. Nenani “Fufuzani za Malawi”, “Sakani nyimbo pa YouTube”, “Onetsa nyengo”, “Tsegula calculator”, “Ndi nthawi yanji?” kapena “Lero ndi tsiku lanji?”.';
+else if(/lemb|message|uthenga/.test(m))reply='Ndingakuthandizeni kukonza mawu a uthenga, koma sinditumiza ndekha. Lembani zimene mukufuna kunena.';
+else reply='Pepani, sindinamvetse lamulolo. Nenani “Thandizo” kuti ndimve malamulo amene ndingachite.';
 add(reply);say(reply);}
 function send(){const v=$('message').value.trim();if(!v)return;$('message').value='';respond(v);}
-$('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
-function loadVoices(){const sel=$('voice');const keep=sel.value;sel.innerHTML='<option value="auto">Voice yokha</option>';speechSynthesis.getVoices().forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});sel.value=keep;}
+$('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send();});document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
+function loadVoices(){const sel=$('voice');const keep=sel.value;sel.innerHTML='<option value="auto">Voice yokha</option>';if(!('speechSynthesis'in window))return;speechSynthesis.getVoices().forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});sel.value=keep;}
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-function startListening(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Pepani, browser iyi siyikuthandiza kumva mawu. Gwiritsani ntchito Chrome kapena lembani uthenga.');return;}
-recognition=new SR();recognition.lang=$('lang').value;recognition.interimResults=false;recognition.maxAlternatives=1;
-recognition.onstart=()=>{$('orb').classList.add('listening');$('status').textContent='Ndikumvetsera... lankhulani.';};
-recognition.onresult=e=>{const t=e.results[0][0].transcript;respond(t);};
-recognition.onerror=e=>{$('status').textContent='Vuto la maikolofoni: '+e.error+'. Onani chilolezo cha microphone.';};
-recognition.onend=()=>{$('orb').classList.remove('listening');};
-recognition.start();}
+function startListening(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Pepani, browser iyi siyikuthandiza kumva mawu. Gwiritsani ntchito Chrome kapena lembani uthenga.');return;}recognition=new SR();recognition.lang=$('lang').value;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{$('orb').classList.add('listening');$('status').textContent='Ndikumvetsera... lankhulani.';};recognition.onresult=e=>respond(e.results[0][0].transcript);recognition.onerror=e=>{$('status').textContent='Vuto la maikolofoni: '+e.error+'. Onani chilolezo cha microphone.';};recognition.onend=()=>{$('orb').classList.remove('listening');};recognition.start();}
 $('listen').onclick=startListening;$('stop').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('status').textContent='Ndayimitsa.';$('orb').classList.remove('listening');};
 </script></body></html>
