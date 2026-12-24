@@ -1,0 +1,67 @@
+const { app, BrowserWindow, ipcMain, shell } = require("electron");
+const path = require("path");
+const { execFile } = require("child_process");
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1120, height: 820, minWidth: 760, minHeight: 620,
+    autoHideMenuBar: true,
+    backgroundColor: "#07111f",
+    webPreferences: {
+      preload: path.join(__dirname, "preload.cjs"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true
+    }
+  });
+  win.loadFile("index.html");
+}
+
+const apps = {
+  chrome: [
+    path.join(process.env.PROGRAMFILES || "C:\\Program Files", "Google/Chrome/Application/chrome.exe"),
+    path.join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Google/Chrome/Application/chrome.exe"),
+    path.join(process.env.LOCALAPPDATA || "", "Google/Chrome/Application/chrome.exe")
+  ],
+  notepad: ["notepad.exe"],
+  calculator: ["calc.exe"],
+  paint: ["mspaint.exe"],
+  explorer: ["explorer.exe"]
+};
+
+ipcMain.handle("jarvis:open-app", async (_event, name) => {
+  if (name === "whatsapp") {
+    await shell.openExternal("whatsapp://");
+    return { ok: true, message: "Ndayesa kutsegula WhatsApp." };
+  }
+  const candidates = apps[name];
+  if (!candidates) return { ok: false, message: "App imeneyi sinaloledwe kutsegulidwa." };
+  for (const exe of candidates) {
+    const isPath = exe.includes(path.sep);
+    if (!isPath) {
+      execFile(exe, [], (error) => {});
+      return { ok: true, message: "Ndayesa kutsegula " + name + "." };
+    }
+    const fs = require("fs");
+    if (fs.existsSync(exe)) {
+      execFile(exe, [], (error) => {});
+      return { ok: true, message: "Ndayesa kutsegula " + name + "." };
+    }
+  }
+  return { ok: false, message: "Sindinapeze " + name + " pa PC iyi." };
+});
+
+ipcMain.handle("jarvis:open-url", async (_event, url) => {
+  try {
+    const parsed = new URL(url);
+    if (!["https:", "http:"].includes(parsed.protocol)) return { ok: false };
+    await shell.openExternal(parsed.toString());
+    return { ok: true };
+  } catch { return { ok: false }; }
+});
+
+app.whenReady().then(() => {
+  createWindow();
+  app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+});
+app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
