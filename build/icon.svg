@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061326"/><stop offset=".55" stop-color="#102b4c"/><stop offset="1" stop-color="#020813"/></linearGradient>
+ <linearGradient id="gold" x2=".9" y2="1"><stop stop-color="#fff2a6"/><stop offset=".28" stop-color="#e8ae37"/><stop offset=".62" stop-color="#9d5b12"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+ <linearGradient id="silver" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#9db5ce"/><stop offset=".7" stop-color="#edf5ff"/><stop offset="1" stop-color="#617b9b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#197bcb" stop-opacity=".75"/><stop offset="1" stop-color="#09213c" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="270" r="218" fill="url(#glow)"/>
+<circle cx="256" cy="282" r="188" fill="none" stroke="#1d8ad2" stroke-width="5" opacity=".72"/>
+<circle cx="256" cy="282" r="173" fill="none" stroke="#8bd8ff" stroke-width="2" opacity=".5"/>
+<path d="M88 282a168 168 0 0 1 336 0" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+<path d="M110 320a150 150 0 0 0 292 0" fill="none" stroke="#35a9f5" stroke-width="3" opacity=".8"/>
+<path d="M154 159l28-63 73 48 73-48 30 63-26 47H180z" fill="url(#gold)" stroke="#fff0ae" stroke-width="7" stroke-linejoin="round"/>
+<path d="M182 165l-9-39 62 37 20-19 20 19 62-37-10 39-28 25H210z" fill="#a86a18" opacity=".8"/>
+<circle cx="182" cy="115" r="12" fill="#38bfff" stroke="#e5f8ff" stroke-width="4"/>
+<circle cx="256" cy="143" r="15" fill="#147dd2" stroke="#e5f8ff" stroke-width="4"/>
+<circle cx="330" cy="115" r="12" fill="#38bfff" stroke="#e5f8ff" stroke-width="4"/>
+<path d="M151 201h210" stroke="#f4ca69" stroke-width="8" stroke-linecap="round"/>
+<text x="126" y="365" font-family="Arial,Helvetica,sans-serif" font-size="230" font-weight="900" letter-spacing="-25" fill="url(#gold)" stroke="#5b390e" stroke-width="5" paint-order="stroke">S</text>
+<text x="248" y="365" font-family="Arial,Helvetica,sans-serif" font-size="230" font-weight="900" letter-spacing="-25" fill="url(#silver)" stroke="#263f5d" stroke-width="5" paint-order="stroke">B</text>
+<path d="M125 397h262" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+<text x="256" y="442" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" letter-spacing="8" fill="#d8efff">JARVIS</text>
+</svg>
