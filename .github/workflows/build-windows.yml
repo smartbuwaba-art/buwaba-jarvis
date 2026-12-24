@@ -19,8 +19,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm install --no-save sharp png-to-ico
-      - run: node -e "const sharp=require('sharp');const toIco=require('png-to-ico');sharp('build/icon.svg').resize(256,256).png().toBuffer().then(png=>toIco(png)).then(ico=>require('fs').writeFileSync('build/icon.ico',ico))"
+      - run: npm install --no-save sharp
+      - name: Create Windows icon
+        run: |
+          node -e "const sharp=require('sharp');const fs=require('fs');sharp('build/icon.svg').resize(256,256).png().toBuffer().then(png=>{const h=Buffer.alloc(6);h.writeUInt16LE(1,2);h.writeUInt16LE(1,4);const e=Buffer.alloc(16);e[0]=0;e[1]=0;e.writeUInt16LE(1,4);e.writeUInt16LE(32,6);e.writeUInt32LE(png.length,8);e.writeUInt32LE(22,12);fs.writeFileSync('build/icon.ico',Buffer.concat([h,e,png]));})"
       - run: npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
