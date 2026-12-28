@@ -19,6 +19,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Check JavaScript syntax
+        run: |
+          node --check main.cjs
+          node --check preload.cjs
+          node --check api/chat.js
       - run: npm install --no-save sharp
       - name: Create Windows icon
         run: |
