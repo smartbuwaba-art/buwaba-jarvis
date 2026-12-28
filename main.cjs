@@ -68,6 +68,18 @@ function startPhoneServer() {
 
 ipcMain.handle("jarvis:phone-link", () => phoneServerInfo);
 
+// Grant microphone permission to the local Jarvis renderer only.
+const { session } = require("electron");
+app.whenReady().then(() => {
+  const ses = session.defaultSession;
+  ses.setPermissionCheckHandler((_webContents, permission, requestingOrigin) => {
+    return permission === "media" && String(requestingOrigin || "").startsWith("file://");
+  });
+  ses.setPermissionRequestHandler((_webContents, permission, callback) => {
+    callback(permission === "media");
+  });
+});
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1120, height: 820, minWidth: 760, minHeight: 620,
