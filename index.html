@@ -102,7 +102,7 @@ else if(!reply){
 add(reply);say(reply);}
 const aiHistory=[];
 async function askJarvisAI(message){
- const endpoint=window.jarvisDesktop?.apiUrl||'/api/chat';
+    const endpoint=window.jarvisDesktop?.apiUrl?window.jarvisDesktop.apiUrl.replace('/api/chat','/api/transcribe'):'/api/transcribe';
  if(location.protocol==='file:'&&!window.jarvisDesktop?.apiUrl)return 'AI ya pa desktop ikufunika API URL ya Vercel. Tsegulani Settings kuti mulumikize server.';
  try{
   $('status').textContent='Jarvis akuganiza...';
