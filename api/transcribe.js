@@ -1,5 +1,3 @@
-module.exports.config = { api: { bodyParser: false } };
-
 async function readAudio(req, limit = 18 * 1024 * 1024) {
   const chunks = [];
   let size = 0;
@@ -72,3 +70,5 @@ module.exports = async function handler(req, res) {
   }
   return res.status(502).json({ error: "Transcription failed: " + lastError });
 };
+
+module.exports.config = { api: { bodyParser: false } };
