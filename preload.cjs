@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-const configuredApiUrl = process.env.JARVIS_API_URL || "";
+const configuredApiUrl = process.env.JARVIS_API_URL || "https://smartbuwaba-art-buwaba-jarvis-qixl83y3i-smartbuwaba-art.vercel.app";
 let apiUrl = "";
 try {
   const parsed = new URL(configuredApiUrl);
