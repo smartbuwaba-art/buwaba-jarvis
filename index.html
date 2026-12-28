@@ -65,8 +65,28 @@ else if(!reply&&/nthawi|time/.test(m))reply='Nthawi ya pa kompyuta yanu ndi '+ne
 else if(!reply&&/tsiku|date|lero/.test(m))reply='Lero ndi '+new Date().toLocaleDateString()+'.';
 else if(!reply&&/thandizo|help|commands|malamulo/.test(m))reply='Malamulo omwe ndikumva: Tsegula WhatsApp, Facebook, YouTube, Google Maps, Gmail, TikTok, Instagram, Drive kapena ChatGPT. Nenani “Fufuzani za Malawi”, “Sakani nyimbo pa YouTube”, “Onetsa nyengo”, “Tsegula calculator”, “Ndi nthawi yanji?” kapena “Lero ndi tsiku lanji?”.';
 else if(!reply&&/lemb|message|uthenga/.test(m))reply='Ndingakuthandizeni kukonza mawu a uthenga, koma sinditumiza ndekha. Lembani zimene mukufuna kunena.';
-else if(!reply)reply='Pepani, sindinamvetse lamulolo. Nenani “Thandizo” kuti ndimve malamulo amene ndingachite.';
+else if(!reply){
+ const localReply=await askJarvisAI(raw);
+ reply=localReply||'Pepani, sindinamvetse lamulolo. Nenani “Thandizo” kuti ndimve malamulo amene ndingachite.';
+}
 add(reply);say(reply);}
+const aiHistory=[];
+async function askJarvisAI(message){
+ const endpoint=window.jarvisDesktop?.apiUrl||'/api/chat';
+ if(location.protocol==='file:'&&!window.jarvisDesktop?.apiUrl)return 'AI ya pa desktop ikufunika API URL ya Vercel. Tsegulani Settings kuti mulumikize server.';
+ try{
+  $('status').textContent='Jarvis akuganiza...';
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:aiHistory.slice(-8)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) return data.error||'AI service sinayankhe. Onani API settings ndi internet.';
+  const answer=String(data.reply||'').trim();
+  if(!answer)return 'AI yabweretsa yankho lopanda mawu.';
+  aiHistory.push({role:'user',content:message},{role:'assistant',content:answer});
+  while(aiHistory.length>16)aiHistory.shift();
+  $('audioStatus').textContent='AI provider: '+(data.provider||'connected');
+  return answer;
+ }catch(error){return 'Sindingalumikizane ndi AI pakadali pano. Onani internet kapena API URL.';}
+}
 function send(){const v=$('message').value.trim();if(!v)return;$('message').value='';respond(v);}
 $('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send();});document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
 function loadVoices(){const sel=$('voice');const keep=sel.value;sel.innerHTML='<option value="auto">Voice yokha</option>';if(!('speechSynthesis'in window))return;speechSynthesis.getVoices().forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});sel.value=keep;}
