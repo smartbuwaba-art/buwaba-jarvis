@@ -33,11 +33,12 @@ To connect the installed desktop app to the deployed Vercel API, set the machine
 - Voice input using browser speech recognition where supported by the installed browser/runtime.
 - Speech output using installed Windows/browser voices.
 - Website opening and Google search.
-- Windows app launch for Chrome, Notepad, Calculator, Paint, and File Explorer.
+- Windows app launch for Microsoft Edge, Chrome, Notepad, Calculator, Paint, and File Explorer.
+- Jarvis window minimize and maximize controls, by button or supported voice commands.
 - Windows workstation lock and Jarvis window refresh.
 - AI chat through OpenAI or Groq via the server-side API route.
 
-Speech recognition language availability depends on Windows/browser support and may require internet. The AI route requires a configured provider key and internet. The desktop app does not gain full offline AI merely by installing it.
+Speech recognition language availability depends on Windows/browser support and may require internet. The Chichewa option is best-effort: if the installed speech service does not support `ny-MW`, use English recognition and speak naturally to the AI chat. The AI route requires a configured provider key and internet. The desktop app does not gain full offline AI merely by installing it.
 
 ## Safety and permissions
 
