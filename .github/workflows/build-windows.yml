@@ -24,6 +24,7 @@ jobs:
           node --check main.cjs
           node --check preload.cjs
           node --check api/chat.js
+          node --check api/transcribe.js
       - run: npm install --no-save sharp
       - name: Create Windows icon
         run: |
