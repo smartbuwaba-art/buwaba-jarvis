@@ -11,6 +11,8 @@ contextBridge.exposeInMainWorld("jarvisDesktop", {
   apiUrl,
   openApp: (name) => ipcRenderer.invoke("jarvis:open-app", name),
   openUrl: (url) => ipcRenderer.invoke("jarvis:open-url", url),
-  lock: () => ipcRenderer.invoke("jarvis:lock"),\n  minimize: () => ipcRenderer.invoke("jarvis:minimize"),\n  maximize: () => ipcRenderer.invoke("jarvis:maximize"),
+  lock: () => ipcRenderer.invoke("jarvis:lock"),
+  minimize: () => ipcRenderer.invoke("jarvis:minimize"),
+  maximize: () => ipcRenderer.invoke("jarvis:maximize"),
   refresh: () => ipcRenderer.invoke("jarvis:refresh")
 });
