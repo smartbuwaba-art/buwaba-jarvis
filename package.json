@@ -23,7 +23,8 @@
       "main.cjs",
       "preload.cjs",
       "package.json",
-      "api/chat.js"
+      "api/chat.js",
+      "companion.html"
     ],
     "win": {
       "target": [
