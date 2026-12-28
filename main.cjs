@@ -8,6 +8,7 @@ const fs = require("fs");
 
 let phonePin = String(crypto.randomInt(10000000, 99999999));
 let phoneServerInfo = { urls: [], pin: phonePin, port: 37891 };
+const phoneFailures = new Map();
 
 function startPhoneServer() {
   const port = phoneServerInfo.port;
@@ -26,7 +27,16 @@ function startPhoneServer() {
     req.on("end", async () => {
       let data;
       try { data = JSON.parse(body); } catch { res.writeHead(400); res.end(JSON.stringify({ ok: false, message: "Invalid request" })); return; }
-      if (String(data.pin || "") !== phonePin) { res.writeHead(403, { "Content-Type": "application/json" }); res.end(JSON.stringify({ ok: false, message: "PIN yolakwika" })); return; }
+      const clientIp = req.socket.remoteAddress || "unknown";
+      const failed = phoneFailures.get(clientIp) || { count: 0, until: 0 };
+      if (Date.now() < failed.until) { res.writeHead(429, { "Content-Type": "application/json" }); res.end(JSON.stringify({ ok: false, message: "Yesaninso pakatha mphindi imodzi." })); return; }
+      if (String(data.pin || "") !== phonePin) {
+        failed.count += 1;
+        if (failed.count >= 5) { failed.count = 0; failed.until = Date.now() + 60000; }
+        phoneFailures.set(clientIp, failed);
+        res.writeHead(403, { "Content-Type": "application/json" }); res.end(JSON.stringify({ ok: false, message: "PIN yolakwika" })); return;
+      }
+      phoneFailures.delete(clientIp);
       const win = BrowserWindow.getAllWindows()[0];
       const appsForPhone = { edge: "https://www.microsoft.com/edge", chrome: "https://www.google.com/chrome", notepad: null, calculator: null, paint: null, explorer: null, whatsapp: "https://web.whatsapp.com/" };
       const sites = { facebook: "https://www.facebook.com/", youtube: "https://www.youtube.com/", google: "https://www.google.com/", gmail: "https://mail.google.com/", maps: "https://maps.google.com/", whatsapp: "https://web.whatsapp.com/" };
