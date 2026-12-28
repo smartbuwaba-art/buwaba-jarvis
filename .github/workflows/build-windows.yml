@@ -9,6 +9,7 @@ on:
       - "preload.cjs"
       - "package.json"
       - "build/**"
+      - "api/**"
       - ".github/workflows/build-windows.yml"
 jobs:
   build:
