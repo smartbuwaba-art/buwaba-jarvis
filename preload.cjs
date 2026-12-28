@@ -9,6 +9,7 @@ try {
 
 contextBridge.exposeInMainWorld("jarvisDesktop", {
   apiUrl,
+  getPhoneLink: () => ipcRenderer.invoke("jarvis:phone-link"),
   openApp: (name) => ipcRenderer.invoke("jarvis:open-app", name),
   openUrl: (url) => ipcRenderer.invoke("jarvis:open-url", url),
   lock: () => ipcRenderer.invoke("jarvis:lock"),
