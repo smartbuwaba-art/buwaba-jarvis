@@ -18,6 +18,11 @@ function createWindow() {
 }
 
 const apps = {
+  edge: [
+    path.join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Microsoft/Edge/Application/msedge.exe"),
+    path.join(process.env.PROGRAMFILES || "C:\\Program Files", "Microsoft/Edge/Application/msedge.exe"),
+    path.join(process.env.LOCALAPPDATA || "", "Microsoft/Edge/Application/msedge.exe")
+  ],
   chrome: [
     path.join(process.env.PROGRAMFILES || "C:\\Program Files", "Google/Chrome/Application/chrome.exe"),
     path.join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Google/Chrome/Application/chrome.exe"),
@@ -57,7 +62,7 @@ ipcMain.handle("jarvis:lock", async () => {
   return { ok: true, message: "Ndikutseka laptop yanu." };
 });
 
-ipcMain.handle("jarvis:refresh", async (event) => {
+ipcMain.handle("jarvis:minimize", async (event) => {\n  const win = BrowserWindow.fromWebContents(event.sender);\n  if (!win) return { ok: false, message: "Window sinapezeke." };\n  win.minimize();\n  return { ok: true, message: "Ndachepetsa zenera la Jarvis." };\n});\n\nipcMain.handle("jarvis:maximize", async (event) => {\n  const win = BrowserWindow.fromWebContents(event.sender);\n  if (!win) return { ok: false, message: "Window sinapezeke." };\n  if (win.isMaximized()) win.unmaximize(); else win.maximize();\n  return { ok: true, message: "Ndasintha kukula kwa zenera." };\n});\n\nipcMain.handle("jarvis:refresh", async (event) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   if (!win) return { ok: false, message: "Window sinapezeke." };
   win.webContents.reload();
