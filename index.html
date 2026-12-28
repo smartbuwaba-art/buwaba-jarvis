@@ -19,7 +19,8 @@
 const $=id=>document.getElementById(id);const chat=$('chat');let recognition=null;
 function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 function say(text){$('status').textContent=text;if(!('speechSynthesis'in window)){$('audioStatus').textContent='Windows speech synthesis siyikupezeka.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=$('lang').value;u.lang=lang;const voices=speechSynthesis.getVoices();const chosen=$('voice').value;let v=chosen!=='auto'?voices.find(x=>x.name===chosen):null;if(!v){const prefix=lang.split('-')[0].toLowerCase();v=voices.find(x=>x.lang.toLowerCase().startsWith(prefix))||voices.find(x=>x.lang.toLowerCase().startsWith('en'));}if(v){u.voice=v;u.lang=v.lang;$('audioStatus').textContent='Voice: '+v.name+' ('+v.lang+').';}else{$('audioStatus').textContent='Palibe voice yoyenera pa chilankhulochi. Ikani voice mu Windows Settings > Time & language > Speech.';}u.rate=.9;u.pitch=1;u.onerror=()=>{$('audioStatus').textContent='Mawu alephera. Yang’anani Windows speech voices.';};speechSynthesis.speak(u);}
-function openSite(name,url){if(window.jarvisDesktop){window.jarvisDesktop.openUrl(url);return 'Chabwino, ndikutsegulira '+name+'.';}window.open(url,'_blank','noopener,noreferrer');return 'Chabwino, ndikutsegulira '+name+'.';}
+function openExternal(url){if(window.jarvisDesktop){return window.jarvisDesktop.openUrl(url);}window.open(url,'_blank','noopener,noreferrer');return Promise.resolve({ok:true});}
+function openSite(name,url){openExternal(url);return 'Chabwino, ndikutsegulira '+name+'.';}
 async function openDesktopApp(name){if(!window.jarvisDesktop)return null;const r=await window.jarvisDesktop.openApp(name);return r.message||'Ndachita.';}
 async function respond(raw){const m=raw.toLowerCase().trim();add(raw,'user');let reply='';
 if(/chepetsa zenera|minimize window|minimize jarvis/.test(m)){
@@ -52,16 +53,16 @@ if(wantsOpen&&desktopApp&&window.jarvisDesktop){const result=await openDesktopAp
 else if(!reply&&wantsOpen&&site){reply=openSite(site[1],site[2]);}
 else if(!reply&&/fufuz|sakani|search|pezani/.test(m)){
  let q=m.replace(/^(chonde\s*)?(ndifuna\s*)?(fufuzani|fufuz|sakani|search for|search|pezani|find)\s*/,'').replace(/\s*(pa google|pa intaneti|pa internet)$/,'').trim();
- if(q){reply='Ndikutsegula zotsatira za '+q+' pa Google.';window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');}
+ if(q){reply='Ndikutsegula zotsatira za '+q+' pa Google.';openExternal('https://www.google.com/search?q='+encodeURIComponent(q));}
  else reply='Ndiuze zimene mukufuna kuti ndifufuze.';
 }
 else if(!reply&&/nyimbo|music|sewera|play/.test(m)&&/youtube|nyimbo|music/.test(m)){
  let q=m.replace(/^(sewera|play|sakani|fufuzani)?\s*(nyimbo|music)?\s*(pa youtube)?\s*/,'').trim();
  reply='Ndikutsegula kufufuza nyimbo pa YouTube'+(q?' za '+q:'')+'.';
- window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q||'popular music'),'_blank','noopener,noreferrer');
+ openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(q||'popular music'));
 }
-else if(!reply&&/nyengo|weather|mvula|kutentha/.test(m)){reply='Ndikutsegula nyengo ya komwe muli kuti muione.';window.open('https://www.google.com/search?q='+encodeURIComponent('weather near me'),'_blank','noopener,noreferrer');}
-else if(!reply&&/calculator|calculate|wereng|mawerengero/.test(m)){reply='Ndikutsegula calculator.';window.open('https://www.google.com/search?q=calculator','_blank','noopener,noreferrer');}
+else if(!reply&&/nyengo|weather|mvula|kutentha/.test(m)){reply='Ndikutsegula nyengo ya komwe muli kuti muione.';openExternal('https://www.google.com/search?q='+encodeURIComponent('weather near me'));}
+else if(!reply&&/calculator|calculate|wereng|mawerengero/.test(m)){reply='Ndikutsegula calculator.';if(window.jarvisDesktop){const r=await openDesktopApp('calculator');reply=r||'Ndikutsegula calculator.';}else openExternal('https://www.google.com/search?q=calculator');}
 else if(!reply&&/moni|hello|\bhi\b/.test(m))reply='Moni! Ndili pano. Kodi ndikuthandizeni chiyani?';
 else if(!reply&&/dzina lako|who are you/.test(m))reply='Ndine Smart Buwaba Jarvis, wothandizira wanu.';
 else if(!reply&&/uli bwanji|how are you/.test(m))reply='Ndili bwino, zikomo! Nanga inu muli bwanji?';
