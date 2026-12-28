@@ -1,4 +1,4 @@
-async function readAudio(req, limit = 18 * 1024 * 1024) {
+async function readAudio(req, limit = 4 * 1024 * 1024) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -9,12 +9,23 @@ async function readAudio(req, limit = 18 * 1024 * 1024) {
   return Buffer.concat(chunks);
 }
 
+const requestCounts = new Map();
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
+
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const recent = requestCounts.get(ip);
+  if (recent && now - recent.started < 60000 && recent.count >= 12) {
+    return res.status(429).json({ error: "Mwayesa nthawi zambiri. Dikirani pang’ono musanayesenso." });
+  }
+  if (!recent || now - recent.started >= 60000) requestCounts.set(ip, { started: now, count: 1 });
+  else recent.count += 1;
 
   const mime = String(req.headers["content-type"] || "").split(";")[0].toLowerCase();
   const allowed = ["audio/webm", "audio/mp4", "audio/ogg", "audio/wav", "audio/mpeg", "audio/mp3"];
